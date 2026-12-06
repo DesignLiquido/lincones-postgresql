@@ -28,6 +28,10 @@ export class LinconesPostgreSQL implements TecnologiaLinconesInterface {
         await this.clientePostgreSQL.abrir();
     }
 
+    async encerrar(): Promise<void> {
+        await this.clientePostgreSQL.fechar();
+    }
+
     async executarComando(comando: Comando): Promise<RetornoComandoInterface[]> {
         return await this.executarInterno([comando], comando.parametros);
     }

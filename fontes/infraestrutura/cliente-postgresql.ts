@@ -63,4 +63,8 @@ export class ClientePostgreSQL {
             })
         })
     }
+
+    public async fechar(): Promise<void> {
+        await this.instanciaBancoDeDados.end();
+    }
 }
